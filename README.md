@@ -37,6 +37,22 @@ Then open:
 http://127.0.0.1:8000/learning-beyond-gradient.html
 ```
 
+## CI/CD 入门样例
+
+这个仓库现在包含两个 GitHub Actions 工作流：
+
+- `CI`：在每次 push、Pull Request 或手动运行时安装依赖，并检查 Python 文件是否能通过编译。
+- `Deploy GitHub Pages`：在 `main` 分支收到 push 后构建并发布文章到 GitHub Pages。
+
+可以这样练习：
+
+1. 创建一个分支并修改任意 Python 文件，然后 push 到 GitHub。
+2. 在仓库的 **Actions** 页面查看 `CI` 运行结果。
+3. 创建 Pull Request，观察 CI 是否自动检查。
+4. 合并到 `main` 后，观察 `Deploy GitHub Pages` 发布结果。
+
+其中，CI 是“自动检查”，CD 是“自动发布”。`workflow_dispatch` 允许你在 Actions 页面手动运行工作流。
+
 Opening the HTML file directly also works in most browsers, but using `http.server` is closer to how the page is served.
 
 ## Re-render The HTML
